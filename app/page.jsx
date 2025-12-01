@@ -7,9 +7,9 @@ import { useRouter } from "next/navigation";
 export default function Page() {
 const router = useRouter();
 const slidesSample = [
-{ id: 1, type: "image", src: "/images/person1-1.jpg", caption: "Photo 1" },
-{ id: 2, type: "image", src: "/images/person1-2.jpg", caption: "Photo 2" },
-{ id: 3, type: "video", src: "/videos/person1-1.mp4", caption: "Short clip" }
+{ id: 1, type: "image", src: "/image/1.jpg", caption: "Photo 1" },
+{ id: 2, type: "image", src: "/image/2.jpg", caption: "Photo 2" },
+{ id: 3, type: "video", src: "/video/1.mp4", caption: "Short clip" }
 ];
 
 
@@ -60,7 +60,7 @@ const slide = slidesSample[slideIndex];
 return (
 <main className="min-h-screen bg-gray-100 pt-safe pb-safe px-4 flex justify-center items-center">
 {/* Romantic Sound Element */}
-<audio ref={soundRef} src="/audio/romantic.mp3" preload="auto"></audio>
+<audio ref={soundRef} src="/audio/1.mp3" preload="auto"></audio>
 
 
 <div className={`w-full max-w-md animate-${transition}`}>

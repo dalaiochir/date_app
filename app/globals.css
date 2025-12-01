@@ -1,10 +1,36 @@
-:root { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);}
-.pt-safe { padding-top: env(safe-area-inset-top);}
-.pb-safe { padding-bottom: env(safe-area-inset-bottom);}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 
+:root { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+
+/* animations */
 @keyframes slideInRight { from{opacity:0;transform:translateX(40px);} to{opacity:1;transform:translateX(0);} }
 @keyframes slideInLeft { from{opacity:0;transform:translateX(-40px);} to{opacity:1;transform:translateX(0);} }
 @keyframes slideOutLeft { from{opacity:1;} to{opacity:0;transform:translateX(-40px);} }
-@keyframes slideOutRight{ from{opacity:1;}}
+@keyframes slideOutRight{ from{opacity:1;} to{opacity:0;transform:translateX(40px);} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
 
+
+.slide-in-right { animation: slideInRight .35s ease both; }
+.slide-in-left { animation: slideInLeft .35s ease both; }
+.slide-out-left { animation: slideOutLeft .25s ease both; }
+.slide-out-right{ animation: slideOutRight .25s ease both; }
+.fade-in { animation: fadeIn .4s ease both; }
+
+
+/* small device tweaks */
+@media (max-width: 420px) {
+body { -webkit-font-smoothing:antialiased; }
+.rounded-2xl { border-radius: 18px; }
+}
+
+
+/* utility for transitions used in components */
+.slide-out-left { transform: translateX(-30px); opacity: 0; }
+.slide-out-right{ transform: translateX(30px); opacity: 0; }
+.slide-in-right { transform: translateX(0); opacity: 1; }
